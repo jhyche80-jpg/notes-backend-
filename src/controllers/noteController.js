@@ -18,6 +18,7 @@ async function seedNotes(req, res) {
 }
 
 async function getNotes(req, res) {
+    console.log(req.body); // <--- see what is coming
     try {
         const notes = await Note.find({});
         res.status(200).json(notes);

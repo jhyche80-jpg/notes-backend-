@@ -1,19 +1,21 @@
+const mongoose = require('mongoose');
 
-const mongoose = require('mongoose')
+const uri = process.env.MONGODB_URI;
 
-const uri = process.env.MONGODB_URI
 async function connectDB() {
     try {
-        await mongose.connect(uri)
-        console.log('Connected to Mongodb Database', mongoose.connection.name)
+        await mongoose.connect(uri, {
+            useNewUrlParser: true,
+            useUnifiedTopology: true
+        });
+        console.log('Connected to MongoDB Database:', mongoose.connection.name);
     } catch (error) {
-        console.error("Mongodb connection error:", error)
-
+        console.error("MongoDB connection error:", error);
     }
-    /// error handlin
-    mongoose.connection.once('error', (error) => {
-        console.error('There is an error with MongoDB ', error)
-    })
+
+    mongoose.connection.on('error', (error) => {
+        console.error('There is an error with MongoDB:', error);
+    });
 }
 
-module.exports = connectDB
+module.exports = connectDB;
