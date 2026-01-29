@@ -3,20 +3,13 @@ const Note = require('../models/Note');
 async function seedNotes(req, res) {
     try {
         await Note.deleteMany({});
-        await Note.create(
-            {
-                title: "Title 1",
-                body: "Body 1"
-            },
-            {
-                title: "Title 2",
-                body: "Body 2"
-            },
-            {
-                title: "Title 3",
-                body: "Body 3"
-            },
-        );
+
+        await Note.create([
+            { title: "Title 1", body: "Body 1" },
+            { title: "Title 2", body: "Body 2" },
+            { title: "Title 3", body: "Body 3" },
+        ]);
+
         res.status(201).json({ message: "Database seeded." });
     } catch (error) {
         console.error(error);
